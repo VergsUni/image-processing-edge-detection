@@ -67,11 +67,15 @@ Execution time is measured with `omp_get_wtime()` and printed to stdout.
 
 **1. Pre-processing** *(skip if MATLAB is not available)*
 
-Open `01-Pre_post_processing/Pre_post_processing.mlx` in MATLAB and run the first section to generate the image matrix and kernel `.txt` files. Pre-computed results are already available in `02-Result_pre_processing/`.
+Open `01-Pre_post_processing/Pre_post_processing.mlx` in MATLAB and run the **first section** to generate:
+- a `.txt` file containing the image dimensions and pixel matrix
+- a `.txt` file containing the convolution kernel
+
+Pre-computed results for all three example images are already available in `02-Result_pre_processing/`, so this step can be skipped if MATLAB is not installed.
 
 **2. Image Processing**
 
-Open a Windows command prompt (`cmd.exe`) in the `03-ImageProcessing_exe/` directory and run:
+The executable in `03-ImageProcessing_exe/` is already compiled with Visual Studio 2022 (Windows x64). Open a Windows command prompt (`cmd.exe`) in that directory and run:
 
 ```bat
 ImageProcessing.exe ..\02-Result_pre_processing\imgToDetect_1.txt ..\02-Result_pre_processing\kernel.txt ..\04-Result_ImageProcessing\result_1.txt
@@ -90,13 +94,17 @@ ImageProcessing.bat
 
 **3. Post-processing** *(skip if MATLAB is not available)*
 
-Run the second section of the MATLAB Live Script to reconstruct the processed image from the result matrix. Pre-computed results are available in `05-Result_post_processing/`.
+Run the **second section** of the MATLAB Live Script (`01-Pre_post_processing/Pre_post_processing.mlx`) to reconstruct the processed image from the result matrix. Pre-computed results for all three examples are available in `05-Result_post_processing/`.
 
 ## Results
 
-| Original | Processed |
-|----------|-----------|
-| ![colosseo](01-Pre_post_processing/colosseo.jpg) | ![result](05-Result_post_processing/result_1.jpg) |
+The algorithm highlights the edges of each object in the image by emphasizing pixel intensity gradients. Below is an example using a photo of the Milan Cathedral (Duomo di Milano).
+
+| Original | Edge Detection |
+|----------|---------------|
+| ![Duomo di Milano](01-Pre_post_processing/licensed-image.jpg) | ![Edge detection result](05-Result_post_processing/result_1.jpg) |
+
+Three sample images are included in the repository (Duomo di Milano, Colosseum, sports car), each with its pre-computed input matrix, result matrix, and final processed image.
 
 ## Tech Stack
 
