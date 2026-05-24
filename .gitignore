@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Visual Studio build artifacts
+ImageProcessing/.vs/
+ImageProcessing/ImageProcessing/Debug/
+ImageProcessing/ImageProcessing/x64/
+ImageProcessing/x64/
+
+# Compiled object files
+*.obj
+*.idb
+*.pdb
+*.ilk
+*.iobj
+*.ipdb
+*.exe.recipe
+*.lastbuildstate
+*.tlog/
